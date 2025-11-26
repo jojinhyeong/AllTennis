@@ -14,7 +14,7 @@ export interface Match {
   player2?: Player | null;
   player1Score?: number;
   player2Score?: number;
-  winner?: Player | null;
+  winner?: string | null; // Changed from Player to string (ID)
   status: 'pending' | 'in_progress' | 'completed';
   nextMatchId?: string; // 다음 라운드 매치 ID
 }
@@ -35,4 +35,3 @@ export interface TournamentBracket {
   tournament: Tournament;
   rounds: Match[][]; // 라운드별 매치 배열
 }
-

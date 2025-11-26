@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { initializeApp, getApps, FirebaseApp } from 'firebase/app';
 import { getDatabase, Database } from 'firebase/database';
 import { getAuth, Auth } from 'firebase/auth';
@@ -29,11 +30,13 @@ export const initializeFirebase = async (config: FirebaseConfig): Promise<void> 
     auth = getAuth(app);
     
     // FCM 초기화 (웹에서만 지원, 선택사항)
-    if (typeof window !== 'undefined') {
+    if (Platform.OS === 'web') {
       try {
-        const messagingSupported = await isSupported();
-        if (messagingSupported) {
-          messaging = getMessaging(app);
+        if (typeof window !== 'undefined') {
+          const messagingSupported = await isSupported();
+          if (messagingSupported) {
+            messaging = getMessaging(app);
+          }
         }
       } catch (error) {
         // FCM 초기화 실패해도 앱은 정상 작동
@@ -45,11 +48,13 @@ export const initializeFirebase = async (config: FirebaseConfig): Promise<void> 
     database = getDatabase(app);
     auth = getAuth(app);
     
-    if (typeof window !== 'undefined') {
+    if (Platform.OS === 'web') {
       try {
-        const messagingSupported = await isSupported();
-        if (messagingSupported && !messaging) {
-          messaging = getMessaging(app);
+        if (typeof window !== 'undefined') {
+          const messagingSupported = await isSupported();
+          if (messagingSupported && !messaging) {
+            messaging = getMessaging(app);
+          }
         }
       } catch (error) {
         // FCM 초기화 실패해도 앱은 정상 작동
