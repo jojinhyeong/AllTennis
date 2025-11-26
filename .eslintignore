@@ -1,0 +1,11 @@
+node_modules
+.expo
+.expo-shared
+dist
+build
+*.log
+coverage
+.DS_Store
+*.pem
+web-build
+
